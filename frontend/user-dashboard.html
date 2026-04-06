@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - VoteIndia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">VoteIndia</a>
+        <div class="nav-links">
+            <button onclick="logoutUser()" class="btn btn-primary" style="background:#dc2626;">Log Out</button>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <ul>
+                <li><a href="#" class="active" onclick="showSection('profile-section', this)">My Profile</a></li>
+                <li><a href="#" onclick="showSection('voting-section', this)">Voting Portal</a></li>
+                <li><a href="#" onclick="showSection('results-section', this)">Live Results</a></li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <!-- Profile Section -->
+            <div id="profile-section" class="content-section">
+                <h2 style="margin-bottom: 20px; color: var(--primary-blue);">My Profile</h2>
+                <div class="card">
+                    <h3>Personal Information</h3>
+                    <p class="mt-2"><strong>Name:</strong> <span id="user-name">Loading...</span></p>
+                    <p><strong>Email:</strong> <span id="user-email">Loading...</span></p>
+                    <p><strong>Phone:</strong> <span id="user-phone">Loading...</span></p>
+                </div>
+                <div class="card" style="margin-top:20px;">
+                    <h3>Change Password</h3>
+                    <form id="change-password-form" style="margin-top:15px; max-width:400px;">
+                        <div class="input-group">
+                            <label>Old Password</label>
+                            <input type="password" id="old-password" required>
+                        </div>
+                        <div class="input-group">
+                            <label>New Password</label>
+                            <input type="password" id="new-password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Update Password</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Voting Portal Section -->
+            <div id="voting-section" class="content-section" style="display:none;">
+                <h2 style="margin-bottom: 20px; color: var(--primary-blue);">Voting Portal</h2>
+                <div class="card" style="max-width: 500px; text-align: center; margin: 0 auto;">
+                    <h3>Cast Your Vote</h3>
+                    <p style="margin: 15px 0; color: var(--text-light);">Enter the 6-character Election Code provided by your administrator to access the voting booth.</p>
+                    <form id="enter-election-form">
+                        <div class="input-group">
+                            <input type="text" id="election-code" placeholder="E.g. X78B9Q" style="text-align: center; font-size: 24px; letter-spacing: 3px; text-transform: uppercase;" required maxlength="6">
+                        </div>
+                        <button type="submit" class="btn btn-accent" style="width:100%; font-size: 18px;">Enter Voting Booth</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results-section" class="content-section" style="display:none;">
+                <h2 style="margin-bottom: 20px; color: var(--primary-blue);">Verify Election Results</h2>
+                <div class="card" style="max-width: 500px;">
+                     <form id="check-election-result-form">
+                        <div class="input-group">
+                            <label>Enter Completed Election Code</label>
+                            <input type="text" id="res-election-code" placeholder="E.g. X78B9Q" style="text-transform: uppercase;" required>
+                        </div>
+                        <button type="button" onclick="loadResults()" class="btn btn-highlight">Check Results</button>
+                     </form>
+                </div>
+
+                <div id="results-display" class="card" style="display:none; margin-top: 20px;">
+                    <h3 id="res-election-title" style="margin-bottom: 15px; color: var(--primary-blue);"></h3>
+                    <div id="res-tables-container"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="js/user.js"></script>
+</body>
+</html>

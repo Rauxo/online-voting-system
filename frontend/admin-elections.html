@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Elections - VoteIndia Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar" style="background:#111827;">
+        <a href="#" class="logo">Admin Portal</a>
+        <div class="nav-links">
+            <button onclick="logoutAdmin()" class="btn btn-highlight">Log Out</button>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <ul>
+                <li><a href="admin-dashboard.html">Dashboard Overview</a></li>
+                <li><a href="admin-users.html">Manage Users</a></li>
+                <li><a href="admin-elections.html" class="active">Elections Setup</a></li>
+                <li><a href="admin-parties.html">Manage Parties</a></li>
+                <li><a href="admin-candidates.html">Manage Candidates</a></li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <div id="elections-section" class="admin-section">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                    <h2>Elections Configuration</h2>
+                    <button class="btn btn-primary" onclick="openCreateElectionModal()">+ Create Election</button>
+                </div>
+                
+                <div id="elections-list" class="card" style="overflow-x:auto;">
+                    <table id="elections-table">
+                        <thead>
+                            <tr>
+                                <th>Election Title</th>
+                                <th>Access Code</th>
+                                <th>Status</th>
+                                <th>End Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody><tr><td colspan="5" style="text-align:center;">Loading elections...</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Election Modal -->
+    <div id="create-eval-modal" class="modal">
+        <div class="modal-content" style="width:500px;">
+            <span class="close-modal" onclick="document.getElementById('create-eval-modal').style.display='none'">&times;</span>
+            <h3 style="margin-bottom:15px; color:var(--primary-blue)">Deploy New Election</h3>
+            <form id="create-election-form">
+                <div class="input-group">
+                    <label>Title</label>
+                    <input type="text" id="el-title" required placeholder="General Election 2026">
+                </div>
+                <div class="input-group">
+                    <label>Start Date</label>
+                    <input type="datetime-local" id="el-start-date" required>
+                </div>
+                <div class="input-group">
+                    <label>End Date</label>
+                    <input type="datetime-local" id="el-end-date" required>
+                </div>
+                <div class="input-group">
+                    <label>Parties (Comma-separated)</label>
+                    <input type="text" id="el-parties" required placeholder="Democratic, Republican">
+                </div>
+                <div class="input-group">
+                    <label>Positions (Comma-separated)</label>
+                    <input type="text" id="el-positions" required placeholder="President, Vice President">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Create & Generate Unique ID</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Candidate Modal -->
+    <div id="add-candidate-modal" class="modal">
+        <div class="modal-content" style="width:500px;">
+            <span class="close-modal" onclick="document.getElementById('add-candidate-modal').style.display='none'">&times;</span>
+            <h3 style="margin-bottom:15px; color:var(--accent-green)">Add New Candidate</h3>
+            <form id="add-candidate-form">
+                <input type="hidden" id="cand-election-id">
+                <div class="input-group">
+                    <label>Candidate Name</label>
+                    <input type="text" id="cand-name" required placeholder="Jane Doe">
+                </div>
+                <div class="input-group">
+                    <label>Political Party</label>
+                    <select id="cand-party" required>
+                        <option value="">Select a Party</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Contesting Position</label>
+                    <select id="cand-position" required>
+                        <option value="">Select a Position</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Candidate Portrait</label>
+                    <input type="file" id="cand-file" accept="image/*">
+                </div>
+                <button type="submit" class="btn btn-accent" style="width: 100%;">Save Candidate</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Results Modal -->
+    <div id="view-results-modal" class="modal">
+        <div class="modal-content" style="width:800px; max-height:80vh; overflow-y:auto;">
+            <span class="close-modal" onclick="document.getElementById('view-results-modal').style.display='none'">&times;</span>
+            <h3 id="admin-res-title" style="margin-bottom:15px; color:var(--primary-blue)">Election Results</h3>
+            <div id="admin-res-tables-container"></div>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if(checkAdminAuth()) {
+                loadElections();
+            }
+        });
+    </script>
+</body>
+</html>

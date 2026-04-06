@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Users - VoteIndia Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar" style="background:#111827;">
+        <a href="#" class="logo">Admin Portal</a>
+        <div class="nav-links">
+            <button onclick="logoutAdmin()" class="btn btn-highlight">Log Out</button>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <ul>
+                <li><a href="admin-dashboard.html">Dashboard Overview</a></li>
+                <li><a href="admin-users.html" class="active">Manage Users</a></li>
+                <li><a href="admin-elections.html">Elections Setup</a></li>
+                <li><a href="admin-parties.html">Manage Parties</a></li>
+                <li><a href="admin-candidates.html">Manage Candidates</a></li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <div id="users-section" class="admin-section">
+                <h2 style="margin-bottom: 20px;">Voter Management System</h2>
+                <div class="card" style="overflow-x:auto;">
+                    <table id="users-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Verified</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody><tr><td colspan="6" style="text-align:center;">Loading users...</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if(checkAdminAuth()) {
+                loadUsers();
+            }
+        });
+    </script>
+</body>
+</html>

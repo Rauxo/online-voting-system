@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voting Booth - VoteIndia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="user-dashboard.html" class="logo">VoteIndia Booth</a>
+        <div class="nav-links">
+            <span id="voter-name" style="margin-right:20px; font-weight:600;"></span>
+            <a href="user-dashboard.html" class="btn btn-primary">Back to Dashboard</a>
+        </div>
+    </nav>
+
+    <div style="padding: 40px 5%; max-width: 1200px; margin: auto;">
+        <div class="vote-notice" style="margin-bottom: 30px;">
+            <h2 id="election-title" style="font-size: 28px;">Loading Election...</h2>
+            <p style="color: var(--text-light); margin-top: 10px;">Please select one candidate per position. Once submitted, your vote is final and cannot be changed.</p>
+        </div>
+
+        <div id="candidates-container">
+            <!-- Grouped by position dynamically loaded via JS -->
+            <div style="text-align:center; padding: 50px;">
+                <p>Loading candidates...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/vote.js"></script>
+</body>
+</html>

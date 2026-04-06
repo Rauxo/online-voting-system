@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Parties - VoteIndia Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .select-election {
+            width: 100%; max-width: 400px; padding: 10px; border-radius: 6px; border: 1px solid var(--border-color); margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" style="background:#111827;">
+        <a href="#" class="logo">Admin Portal</a>
+        <div class="nav-links">
+            <button onclick="logoutAdmin()" class="btn btn-highlight">Log Out</button>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <ul>
+                <li><a href="admin-dashboard.html">Dashboard Overview</a></li>
+                <li><a href="admin-users.html">Manage Users</a></li>
+                <li><a href="admin-elections.html">Elections Setup</a></li>
+                <li><a href="admin-parties.html" class="active">Manage Parties</a></li>
+                <li><a href="admin-candidates.html">Manage Candidates</a></li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <h2 style="margin-bottom: 20px;">Manage Election Parties</h2>
+            
+            <div class="card">
+                <label style="display:block; margin-bottom:10px; font-weight:600;">Select Election Context</label>
+                <select id="party-election-select" class="select-election" onchange="loadElectionParties(this.value)">
+                    <option value="">-- Choose an Election --</option>
+                </select>
+                
+                <div id="parties-container" style="display:none; margin-top:20px;">
+                    <div style="display:flex; gap:10px; margin-bottom:20px;">
+                        <input type="text" id="new-party-name" placeholder="Enter new party name" style="flex:1; padding:10px; border:1px solid #ccc; border-radius:6px;">
+                        <button class="btn btn-primary" onclick="addParty()">Add Party</button>
+                    </div>
+
+                    <table id="parties-table">
+                        <thead>
+                            <tr>
+                                <th>Party Name</th>
+                                <th style="width:150px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Party Modal -->
+    <div id="edit-party-modal" class="modal">
+        <div class="modal-content" style="width:400px;">
+            <span class="close-modal" onclick="document.getElementById('edit-party-modal').style.display='none'">&times;</span>
+            <h3 style="margin-bottom:15px; color:var(--primary-blue)">Edit Party Name</h3>
+            <input type="hidden" id="edit-party-index">
+            <div class="input-group">
+                <input type="text" id="edit-party-name" required>
+            </div>
+            <button onclick="savePartyEdit()" class="btn btn-accent" style="width: 100%;">Save Changes</button>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if(checkAdminAuth()) {
+                initSelectElections('party-election-select');
+            }
+        });
+    </script>
+</body>
+</html>

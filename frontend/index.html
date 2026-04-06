@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>National Voting System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21v-5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v5"/><path d="M3 21h18"/><path d="M5 21v-9a2 2 0 0 1 2-2h4"/><path d="M19 21v-7a2 2 0 0 0-2-2h-3"/><path d="M9 10V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v4"/></svg>
+            VoteIndia
+        </a>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#why-us">Why Us</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <!-- 70% Sliding Image -->
+        <div class="hero-slider">
+            <div class="hero-slider-inner">
+                <div class="hero-slides-container">
+                    <div class="slide"><img src="./banner/banner.png" alt="Slide 1"></div>
+                    <div class="slide"><img src="./banner/banner.png" alt="Slide 2"></div>
+                    <div class="slide"><img src="./banner/banner.png" alt="Slide 3"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 30% Login Section -->
+        <div class="hero-login" id="auth-section">
+            <!-- Dynamically populated by JS: Login Form / Register Form / Logged In Notice -->
+            <div id="login-container" class="auth-form-container">
+                <h2>Welcome Back</h2>
+                <form id="login-form">
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <input type="email" id="login-email" required placeholder="you@example.com">
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="login-password" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Secure Login</button>
+                </form>
+                <div class="toggle-form">
+                    New voter? <span onclick="toggleAuth('register')">Create an account</span>
+                </div>
+            </div>
+
+            <div id="register-container" class="auth-form-container" style="display: none;">
+                <h2>Create Account</h2>
+                <form id="register-form">
+                    <div class="input-group">
+                        <label>Full Name</label>
+                        <input type="text" id="reg-name" required placeholder="John Doe">
+                    </div>
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <input type="email" id="reg-email" required placeholder="you@example.com">
+                    </div>
+                    <div class="input-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="reg-phone" required placeholder="9876543210">
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="reg-password" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+                </form>
+                <div class="toggle-form">
+                    Already registered? <span onclick="toggleAuth('login')">Login here</span>
+                </div>
+            </div>
+
+            <!-- Notice visible if User is logged in -->
+            <div id="logged-in-notice" class="auth-form-container" style="display: none;">
+                <div class="vote-notice">
+                    <h3>You are securely logged in.</h3>
+                    <p style="margin-bottom:20px; font-size:14px; color:var(--text-light)">Access your dashboard to check upcoming elections or verify your voting status.</p>
+                    <button onclick="goToDashboard()" class="btn btn-accent" style="width:100%; margin-bottom: 10px;">Go to Dashboard</button>
+                    <button onclick="logoutUser()" class="btn btn-primary" style="width:100%; background: #dc2626;">Log Out</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- OTP Verification Modal -->
+    <div id="otp-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeOtpModal()">&times;</span>
+            <h3 style="margin-bottom:15px; color:var(--primary-blue)">Email Verification</h3>
+            <p style="font-size:14px; margin-bottom: 20px; color:var(--text-light)">We've sent a 6-digit OTP to your email. Please enter it below.</p>
+            <form id="otp-form">
+                <div class="input-group">
+                    <input type="text" id="otp-input" placeholder="Enter OTP" required style="text-align: center; letter-spacing: 5px; font-size: 18px; font-weight: bold;">
+                </div>
+                <button type="submit" class="btn btn-highlight" style="width: 100%;">Verify OTP</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title">About <span>Voting System</span></h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p style="margin-bottom: 15px;">Welcome to the next generation of online democratic engagement. Our online voting platform is designed to provide secure, transparent, and seamless electoral processes for organizations and nation-states.</p>
+                <p>We leverage advanced cryptographic protocols to ensure the integrity of every cast ballot. Features such as OTP multi-factor authentication, single-vote strict policies, and real-time public ledger monitoring guarantee that democracy is upheld with the highest technical standards.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="About Voting System Placeholder">
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section with Lottie -->
+    <section id="why-us" class="alt-bg">
+        <h2 class="section-title">Why Choose <span>Us?</span></h2>
+        <div style="display: flex; gap: 40px; align-items:center;">
+            <div style="flex:1;">
+                <lottie-player src="https://assets3.lottiefiles.com/packages/lf20_tno6cg2w.json" background="transparent" speed="1" style="width: 100%; height: 400px;" loop autoplay></lottie-player>
+            </div>
+            <div style="flex:1;">
+                <div style="margin-bottom: 25px;">
+                    <h3 style="color:var(--primary-blue); margin-bottom: 10px;">End-to-End Encryption</h3>
+                    <p style="color:var(--text-light); font-size:15px;">Your votes are encrypted the moment you cast them, remaining completely anonymous.</p>
+                </div>
+                <div style="margin-bottom: 25px;">
+                    <h3 style="color:var(--primary-blue); margin-bottom: 10px;">100% Tamper Proof</h3>
+                    <p style="color:var(--text-light); font-size:15px;">Meticulous monitoring systems mean no duplicate votes, ensuring 100% integrity.</p>
+                </div>
+                <div>
+                    <h3 style="color:var(--primary-blue); margin-bottom: 10px;">Highly Accessible</h3>
+                    <p style="color:var(--text-light); font-size:15px;">Vote from anywhere securely using your mobile device or personal computer.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <a href="#" class="logo" style="margin-bottom:20px; display:inline-flex;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px;"><path d="M11 21v-5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v5"/><path d="M3 21h18"/><path d="M5 21v-9a2 2 0 0 1 2-2h4"/><path d="M19 21v-7a2 2 0 0 0-2-2h-3"/><path d="M9 10V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v4"/></svg>
+                    VoteIndia
+                </a>
+                <p style="color: #ccc; font-size: 14px;">Bringing secure, fair, and transparent digital elections to the world.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#about">About System</a></li>
+                    <li><a href="#why-us">Features</a></li>
+                    <li><a href="terms.html">Terms & Conditions</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 VoteIndia. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - VoteIndia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="background: var(--bg-gray); display: flex; align-items: center; justify-content: center; height: 100vh;">
+
+    <div class="card" style="width: 400px; padding: 40px; text-align: center;">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary-blue); margin-bottom:15px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <h2 style="color: var(--primary-blue); margin-bottom: 5px;">Admin Portal</h2>
+        <p style="color: var(--text-light); margin-bottom: 25px; font-size: 14px;">Authorized Personnel Only</p>
+        
+        <form id="admin-login-form">
+            <div class="input-group" style="text-align: left;">
+                <label>Administrator Email</label>
+                <input type="email" id="admin-email" required placeholder="admin@voteindia.gov">
+            </div>
+            <div class="input-group" style="text-align: left;">
+                <label>Passcode</label>
+                <input type="password" id="admin-password" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 15px;">Authenticate</button>
+        </form>
+        <div style="margin-top: 20px;">
+            <a href="index.html" style="font-size: 14px; color: var(--text-light); text-decoration: none;">Return to Public Site</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('admin-email').value;
+            const password = document.getElementById('admin-password').value;
+
+            try {
+                const res = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await res.json();
+                
+                if (res.ok) {
+                    if(data.role !== 'admin') {
+                        alert('Access Denied. You are not an administrator.');
+                        return;
+                    }
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('userRole', data.role);
+                    window.location.href = 'admin-dashboard.html';
+                } else {
+                    alert(data.message);
+                }
+            } catch (error) {
+                console.error(error);
+                alert('An error occurred during admin login');
+            }
+        });
+    </script>
+</body>
+</html>
